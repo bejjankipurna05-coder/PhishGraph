@@ -1,0 +1,12 @@
+# PhishGraph requirements (tested with Python 3.10 - 3.12)
+# GNNs are written in plain PyTorch, so PyTorch Geometric is NOT needed.
+flask>=3.0
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+xgboost>=2.0
+networkx>=3.2
+tldextract>=5.1
+psutil>=5.9
+torch>=2.2
+pytest>=8.0

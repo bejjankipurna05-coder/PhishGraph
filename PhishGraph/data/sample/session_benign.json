@@ -1,0 +1,82 @@
+{
+ "session": "sample_benign",
+ "label": 0,
+ "events": [
+  {
+   "ts": 11001.306,
+   "type": "process_create",
+   "pid": 1010,
+   "ppid": 4,
+   "image": "C:\\Program Files\\Office\\winword.exe",
+   "parent_image": "C:\\Windows\\System32\\winlogon.exe",
+   "source": "sample"
+  },
+  {
+   "ts": 11001.769,
+   "type": "process_create",
+   "pid": 1045,
+   "ppid": 1010,
+   "image": "C:\\Windows\\System32\\WindowsPowerShell\\powershell.exe",
+   "parent_image": "C:\\Program Files\\Office\\winword.exe",
+   "source": "sample"
+  },
+  {
+   "ts": 11004.516,
+   "type": "network_connect",
+   "pid": 1045,
+   "image": "powershell.exe",
+   "dest_ip": "198.51.100.10",
+   "dest_port": 443,
+   "domain": "cdn.bluepine.example",
+   "source": "sample"
+  },
+  {
+   "ts": 11005.93,
+   "type": "registry_set",
+   "pid": 1045,
+   "image": "powershell.exe",
+   "registry_key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\MyTool",
+   "source": "sample"
+  }
+ ],
+ "api_traces": [
+  {
+   "pid": 1045,
+   "process": "powershell.exe",
+   "calls": [
+    {
+     "ts": 11005.93,
+     "api": "ReadFile"
+    },
+    {
+     "ts": 11005.98,
+     "api": "HeapAlloc"
+    },
+    {
+     "ts": 11006.03,
+     "api": "GetSystemTime"
+    },
+    {
+     "ts": 11006.08,
+     "api": "CloseHandle"
+    },
+    {
+     "ts": 11006.13,
+     "api": "GetProcAddress"
+    },
+    {
+     "ts": 11006.18,
+     "api": "ReadFile"
+    },
+    {
+     "ts": 11006.23,
+     "api": "CreateFileW"
+    },
+    {
+     "ts": 11006.28,
+     "api": "CloseHandle"
+    }
+   ]
+  }
+ ]
+}

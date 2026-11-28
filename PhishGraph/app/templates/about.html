@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block heading %}About this project{% endblock %}
+{% block body %}
+<section class="card"><h2>Project</h2>
+<p><b>Malicious URL and Phishing Domain Detection via Graph Neural Network-Based Malware Behavior Modeling (API Call Graphs), Applied to Windows Enterprise Endpoint Protection Systems.</b></p>
+<p>Problem: a phishing link may be brand new (missing from blocklists), and URL-only tools cannot see what happens after the click, while endpoint-only tools may not know which domain started the activity. PhishGraph links the two views in one graph.</p></section>
+<section class="card"><h2>How the graph finds suspicious behaviour</h2>
+<p>Each dot has a type (Process, URL, Domain, Network connection, File, Registry, API/Action) and a few numbers (for example a hand-made risk hint).
+In every GNN layer each dot <b>averages information from its neighbours</b> (GCN / GraphSAGE) or <b>learns which neighbours matter</b> (GAT).
+After two layers a dot "knows" about things two steps away, for example: <i>Outlook &rarr; PowerShell &rarr; a look-alike domain</i>.
+All dots are then summarised into one vector and a final layer outputs the risk score.</p></section>
+<section class="card"><h2>What is implemented, simulated, or planned</h2>
+<table><thead><tr><th>Feature</th><th>Status</th><th>Honest note</th></tr></thead><tbody>
+<tr><td>URL feature extraction + LR / RF / XGBoost</td><td><span class="badge low">Implemented</span></td><td>Works. Demo model trained on synthetic URLs; retrain on PhishTank + Tranco for real results.</td></tr>
+<tr><td>Domain analysis (rules, look-alikes)</td><td><span class="badge low">Implemented</span></td><td>Text rules only. No DNS / WHOIS / domain age.</td></tr>
+<tr><td>Windows process + connection snapshot (psutil)</td><td><span class="badge low">Implemented</span></td><td>Read-only snapshot, only tested logic on Linux here; test on your Windows PC.</td></tr>
+<tr><td>Sysmon log reader (Event IDs 1, 3, 7, 11, 13, 22)</td><td><span class="badge medium">Implemented, needs your testing</span></td><td>XML parser is unit-tested with a sample event; the PowerShell reader needs Sysmon + Administrator on Windows.</td></tr>
+<tr><td>Separate API-call trace input</td><td><span class="badge low">Implemented</span></td><td>JSON input. Collecting real API traces needs a separate lab tool.</td></tr>
+<tr><td>Heterogeneous graph (7 node types)</td><td><span class="badge low">Implemented</span></td><td>Edges are added only when an event supports them.</td></tr>
+<tr><td>GCN, GraphSAGE, GAT (plain PyTorch)</td><td><span class="badge low">Implemented</span></td><td>Trained on synthetic sessions. Edge types are not used inside the GNN (relational GNN = future work).</td></tr>
+<tr><td>Temporal analysis</td><td><span class="badge medium">Basic</span></td><td>Time position per node + "occurred_before" edges between API calls. No dynamic/temporal GNN yet.</td></tr>
+<tr><td>Explainability</td><td><span class="badge low">Implemented</span></td><td>URL feature weights, readable domain reasons, GNN node-removal importance, suspicious chains.</td></tr>
+<tr><td>Real-time</td><td><span class="badge medium">Near real-time</span></td><td>On-demand snapshots. No background service or continuous stream.</td></tr>
+<tr><td>Real datasets (PhishTank, Tranco, lab telemetry)</td><td><span class="badge medium">Scripts ready</span></td><td>You must download them (terms apply). Not included.</td></tr>
+<tr><td>Linking a real URL click to later endpoint events</td><td><span class="badge high">Planned / future</span></td><td>Needs browser telemetry. Demo links them only inside sample sessions.</td></tr>
+<tr><td>Time-based / unseen-family evaluation on real data, robustness tests, drift monitoring</td><td><span class="badge high">Planned / future</span></td><td>Recommended by the literature review.</td></tr>
+</tbody></table></section>
+<section class="card"><h2>Safety rules this app follows</h2><ul>
+<li>It does not run malware and does not open suspicious URLs.</li>
+<li>It does not delete or block files or processes and changes nothing in Windows.</li>
+<li>Monitoring is local (server listens on 127.0.0.1). Command lines are redacted by default.</li>
+<li>Test data is synthetic text. Use real malware only in an isolated VM, with permission.</li></ul></section>
+{% endblock %}

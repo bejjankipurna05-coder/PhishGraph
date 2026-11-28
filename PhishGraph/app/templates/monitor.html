@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Windows Monitoring{% endblock %}
+{% block heading %}Windows Monitoring{% endblock %}
+{% block body %}
+<section class="card">
+  <h2>Collect events (read-only, local)</h2>
+  <div class="grid2">
+    <div>
+      <p><b>Environment:</b> {{ env.platform }} &bull; psutil {{ 'installed' if env.psutil_installed else 'MISSING' }}</p>
+      <p class="muted">Each button takes <b>one snapshot</b>. Nothing runs in the background and nothing is changed, blocked or deleted.</p>
+      <div class="row wrap">
+        <button class="btn" id="btn-snapshot">Snapshot: processes + connections</button>
+        <button class="btn alt" id="btn-sysmon">Read Sysmon log (Administrator)</button>
+      </div>
+      <div class="row wrap" style="margin-top:8px">
+        <button class="btn ghost" id="btn-sample-bad">Load SAMPLE suspicious session</button>
+        <button class="btn ghost" id="btn-sample-good">Load SAMPLE benign session</button>
+      </div>
+      <p id="monitor-msg" class="muted"></p>
+    </div>
+    <div class="note-box">
+      <h3>Sysmon events vs API-call traces</h3>
+      <p><b>Sysmon / Windows events</b> record <i>what happened</i>: a process started, a network connection opened, a file was created.
+      They are <b>not</b> a complete list of every Windows API function a program called.</p>
+      <p><b>API-call traces</b> (function names like <code>CreateRemoteThread</code>) need a separate tool, an isolated lab VM or a public dataset.
+      Paste them in the box below (JSON). The graph marks these nodes as coming from <code>api_trace</code>.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>API-call trace input (separate from Sysmon)</h2>
+  <div class="row wrap"><label>Session name <input id="trace-session" value="live" style="width:140px"></label></div>
+  <textarea id="trace-json" rows="6">{"pid": 1234, "process": "powershell.exe", "calls": [{"ts": 1, "api": "CreateFileW"}, {"ts": 2, "api": "VirtualAllocEx"}, {"ts": 3, "api": "WriteProcessMemory"}, {"ts": 4, "api": "CreateRemoteThread"}]}</textarea>
+  <div class="row"><button class="btn" id="btn-trace">Save API trace</button><span id="trace-msg" class="muted"></span></div>
+</section>
+<section class="card">
+  <h2>Sessions</h2><div id="session-list"></div>
+</section>
+<section class="grid2">
+  <div class="card"><h2>Rule-flagged activity</h2><div id="susp-table"></div></div>
+  <div class="card"><h2>Collected events (latest)</h2><div id="events-table"></div></div>
+</section>
+{% endblock %}

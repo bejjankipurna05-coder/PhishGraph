@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}URL Detection{% endblock %}
+{% block heading %}URL Detection{% endblock %}
+{% block body %}
+<section class="card">
+  <h2>Check a URL</h2>
+  <p class="muted">The URL is analysed <b>as text only</b>. It is never opened, downloaded or contacted.</p>
+  <div class="row"><input id="url-input" type="text" placeholder="e.g. http://secure-login.paypa1-verify.xyz/account/update" autocomplete="off">
+  <button id="url-btn" class="btn">Analyze</button></div>
+  <div class="examples">Try:
+    {% for e in examples %}<a href="#" class="ex">{{ e }}</a>{% endfor %}
+  </div>
+</section>
+<section id="url-result" class="hidden">
+  <div class="card result-head"><div id="url-verdict"></div><div id="url-meta" class="muted"></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Why? (readable reasons)</h2><div id="url-findings"></div></div>
+    <div class="card"><h2>Features that influenced the model</h2><div id="url-features"></div></div>
+  </div>
+</section>
+<section class="card"><h2>Recent checks</h2><div id="url-history"></div></section>
+{% endblock %}

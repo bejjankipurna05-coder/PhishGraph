@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Domain Analysis{% endblock %}
+{% block heading %}Domain Analysis{% endblock %}
+{% block body %}
+<section class="card">
+  <h2>Analyze a domain</h2>
+  <p class="muted">Rule-based checks on the domain text: look-alike brand names, raw IP hosts, punycode, risky endings, hidden redirects through shorteners and more.
+  <b>Not included:</b> live DNS, WHOIS and domain-age lookups (planned future work).</p>
+  <div class="row"><input id="domain-input" type="text" placeholder="e.g. paypa1-secure.top  or  login.microsoft.verify-account.xyz">
+  <button id="domain-btn" class="btn">Analyze</button></div>
+</section>
+<section id="domain-result" class="hidden">
+  <div class="grid2">
+    <div class="card"><h2>Domain parts</h2><div id="domain-parts"></div></div>
+    <div class="card"><h2>Suspicious patterns found</h2><div id="domain-findings"></div></div>
+  </div>
+</section>
+{% endblock %}

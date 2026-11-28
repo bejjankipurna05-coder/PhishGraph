@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block heading %}Home{% endblock %}
+{% block body %}
+<section class="grid4">
+  <div class="card stat"><div class="num">{{ counts.url_checks }}</div><div>URLs checked</div></div>
+  <div class="card stat"><div class="num">{{ counts.events }}</div><div>Windows events stored</div></div>
+  <div class="card stat"><div class="num">{{ counts.api_traces }}</div><div>API traces stored</div></div>
+  <div class="card stat"><div class="num">{{ counts.alerts }}</div><div>Alerts raised</div></div>
+</section>
+<section class="card">
+  <h2>What this app does</h2>
+  <p>PhishGraph checks a link (URL and domain) and also studies what a Windows computer did afterwards.
+  Everything is turned into a <b>graph</b> (dots = things like processes, domains, files; lines = relationships).
+  A Graph Neural Network (GNN) reads that graph and gives a risk score, with evidence you can read.</p>
+  <div class="steps">
+    <a class="step" href="/url"><b>1.</b> Check a URL</a>
+    <a class="step" href="/monitor"><b>2.</b> Load or collect Windows events</a>
+    <a class="step" href="/graph"><b>3.</b> Build the graph and see the score</a>
+    <a class="step" href="/alerts"><b>4.</b> Review alerts</a>
+  </div>
+</section>
+<section class="card">
+  <h2>Latest alerts</h2>
+  {% if alerts %}
+  <table><thead><tr><th>Time</th><th>Type</th><th>Alert</th><th>Score</th></tr></thead><tbody>
+  {% for a in alerts %}<tr><td>{{ a.created }}</td><td>{{ a.kind }}</td><td>{{ a.title }}</td>
+    <td><span class="badge {{ a.severity }}">{{ '%.2f'|format(a.score) }}</span></td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p class="muted">No alerts yet. Try the URL page or load the sample suspicious session on the Windows Monitoring page.</p>{% endif %}
+</section>
+<section class="card note">
+  <b>Honesty note:</b> the included demo models are trained on <b>synthetic (invented) data</b>, so their scores prove the pipeline works,
+  not real-world accuracy. See the <a href="/performance">Model Performance</a> and <a href="/about">About</a> pages.
+</section>
+{% endblock %}

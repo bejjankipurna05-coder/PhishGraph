@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Graph Visualization{% endblock %}
+{% block heading %}Graph Visualization{% endblock %}
+{% block body %}
+<section class="card">
+  <div class="row wrap"><label>Session <select id="graph-session"></select></label>
+  <button class="btn" id="graph-btn">Build graph &amp; score</button><span id="graph-msg" class="muted"></span></div>
+  <p class="muted">Load a session first on the Windows Monitoring page (the SAMPLE buttons are the quickest way).</p>
+</section>
+<section id="graph-result" class="hidden">
+  <div class="card result-head"><div id="graph-verdict"></div><div id="graph-meta" class="muted"></div></div>
+  <div class="grid-graph">
+    <div class="card"><h2>Behaviour graph</h2><div id="legend"></div><svg id="graph-svg" viewBox="0 0 900 560"></svg>
+      <p class="muted">Bigger / red-ringed dots mattered more to the score. Drag nodes. Click a node for details.</p></div>
+    <div>
+      <div class="card"><h2>Selected node</h2><div id="node-detail" class="muted">Click a node.</div></div>
+      <div class="card"><h2>Suspicious chains</h2><div id="paths"></div></div>
+      <div class="card"><h2>Evidence</h2><div id="evidence"></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

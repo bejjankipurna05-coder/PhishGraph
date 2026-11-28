@@ -1,0 +1,127 @@
+{
+ "session": "sample_suspicious",
+ "label": 1,
+ "events": [
+  {
+   "ts": 21002.599,
+   "type": "process_create",
+   "pid": 1036,
+   "ppid": 4,
+   "image": "C:\\Program Files\\Chrome\\chrome.exe",
+   "parent_image": "C:\\Windows\\System32\\winlogon.exe",
+   "source": "sample"
+  },
+  {
+   "ts": 21003.316,
+   "type": "process_create",
+   "pid": 1065,
+   "ppid": 1036,
+   "image": "C:\\Windows\\System32\\cmd.exe",
+   "parent_image": "C:\\Program Files\\Chrome\\chrome.exe",
+   "cmdline": "(redacted)",
+   "source": "sample"
+  },
+  {
+   "ts": 21005.235,
+   "type": "url_visit",
+   "pid": 1036,
+   "image": "C:\\Program Files\\Chrome\\chrome.exe",
+   "url": "http://cdn.office365-verify.example-bad.icu/verify/index.html",
+   "source": "sample"
+  },
+  {
+   "ts": 21005.699,
+   "type": "dns_query",
+   "pid": 1065,
+   "image": "cmd.exe",
+   "domain": "cdn.office365-verify.example-bad.icu",
+   "source": "sample"
+  },
+  {
+   "ts": 21006.748,
+   "type": "network_connect",
+   "pid": 1065,
+   "image": "cmd.exe",
+   "dest_ip": "203.0.113.45",
+   "dest_port": 443,
+   "domain": "cdn.office365-verify.example-bad.icu",
+   "source": "sample"
+  },
+  {
+   "ts": 21008.457,
+   "type": "file_create",
+   "pid": 1065,
+   "image": "cmd.exe",
+   "file": "C:\\Users\\student\\AppData\\Local\\Temp\\cz2ka7e.exe",
+   "source": "sample"
+  },
+  {
+   "ts": 21009.189,
+   "type": "registry_set",
+   "pid": 1065,
+   "image": "cmd.exe",
+   "registry_key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+   "source": "sample"
+  },
+  {
+   "ts": 21011.568,
+   "type": "file_create",
+   "pid": 1065,
+   "image": "cmd.exe",
+   "file": "C:\\Users\\student\\Documents\\report0.docx.locked",
+   "source": "sample"
+  },
+  {
+   "ts": 21012.682,
+   "type": "file_create",
+   "pid": 1065,
+   "image": "cmd.exe",
+   "file": "C:\\Users\\student\\Documents\\report1.docx.locked",
+   "source": "sample"
+  },
+  {
+   "ts": 21014.536,
+   "type": "file_create",
+   "pid": 1065,
+   "image": "cmd.exe",
+   "file": "C:\\Users\\student\\Documents\\report2.docx.locked",
+   "source": "sample"
+  }
+ ],
+ "api_traces": [
+  {
+   "pid": 1065,
+   "process": "cmd.exe",
+   "calls": [
+    {
+     "ts": 21014.536,
+     "api": "RegSetValueExW"
+    },
+    {
+     "ts": 21014.586,
+     "api": "OpenProcess"
+    },
+    {
+     "ts": 21014.636,
+     "api": "RegOpenKeyExW"
+    },
+    {
+     "ts": 21014.686,
+     "api": "LoadLibraryW"
+    },
+    {
+     "ts": 21014.736,
+     "api": "WaitForSingleObject"
+    },
+    {
+     "ts": 21014.786,
+     "api": "WriteProcessMemory"
+    },
+    {
+     "ts": 21014.836,
+     "api": "CreateFileW"
+    }
+   ]
+  }
+ ]
+}
