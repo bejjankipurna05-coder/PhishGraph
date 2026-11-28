@@ -1,0 +1,8 @@
+PhishGraph/.venv/
+PhishGraph/.venv312/
+PhishGraph/**/__pycache__/
+PhishGraph/**/*.pyc
+PhishGraph/**/*.db
+PhishGraph/.env
+PhishGraph/.pytest_cache/
+PhishGraph/.vscode/
