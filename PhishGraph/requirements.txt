@@ -10,3 +10,4 @@ tldextract>=5.1
 psutil>=5.9
 torch>=2.2
 pytest>=8.0
+gunicorn>=22.0
